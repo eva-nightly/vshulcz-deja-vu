@@ -33,6 +33,7 @@ import (
 // instruction.
 const (
 	LabelUser        = "User: "
+	// @uxid internal/evidence/evidence.go::LabelUserRule
 	LabelUserRule    = "User said (this project): "
 	LabelTakenBack   = "A rule the user later took back (do not follow): "
 	LabelUnmarked    = "From a user turn, not a marked rule (ask before acting on it): "
@@ -42,6 +43,7 @@ const (
 	LabelParent      = "Prompt written by a parent agent: "
 	LabelNote        = "Note an agent saved: "
 	LabelRepo        = "Repository memory: "
+	// @uxid internal/evidence/evidence.go::LabelAgent
 	LabelAgent       = "Report a subagent wrote (its words, not a record): "
 )
 

@@ -4,6 +4,7 @@ import { DejaSessionHit, formatDejaError, loadRecentSessions } from "./lib/deja"
 import { locateDeja } from "./lib/locate";
 import { SessionActions } from "./search-sessions";
 
+// @uxid extensions/raycast/src/recent-sessions::RecentSessionsCommand
 export default function RecentSessionsCommand() {
   const prefs = getPreferenceValues<{ dejaPath?: string }>();
   const bin = locateDeja(prefs.dejaPath);
@@ -48,7 +49,7 @@ export default function RecentSessionsCommand() {
           actions={
             <ActionPanel>
               <Action.CopyToClipboard title="Copy Homebrew Install Command" content="brew install deja-vu && deja install --auto" />
-              <Action title="Open Extension Preferences" onAction={openExtensionPreferences} />
+              <Action /* @uxid extensions/raycast/src/recent-sessions::RecentSessionsCommand.action */ title="Open Extension Preferences" onAction={openExtensionPreferences} />
             </ActionPanel>
           }
         />

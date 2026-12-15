@@ -29,6 +29,7 @@ func kiroMCPSettingsPath() string {
 	return filepath.Join(sources.KiroConfigDir(), "settings", "mcp.json")
 }
 
+// @uxid cmd/deja/install_kiro.go::kiroAgentNote
 const kiroAgentNote = "a custom agent in ~/.kiro/agents/*.json reads the global MCP servers only with " +
 	"`\"includeMcpJson\": true` in it"
 
@@ -178,6 +179,7 @@ func kiroAgentPath() string {
 	return filepath.Join(sources.KiroConfigDir(), "agents", "deja.json")
 }
 
+// @uxid cmd/deja/install_kiro.go::kiroAgentDescription
 const kiroAgentDescription = "Kiro's tools with deja-vu recall — written by deja install kiro-auto"
 
 const kiroAgentHookTimeoutMs = 10000

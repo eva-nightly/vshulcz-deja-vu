@@ -40,6 +40,7 @@ const (
 	groupAsk    = "Ask about past work"
 	groupNotes  = "Notes and rules"
 	groupSetup  = "Setup"
+	// @uxid cmd/deja/help_commands.go::groupAgents
 	groupAgents = "For agents and hooks (deja install wires these)"
 )
 

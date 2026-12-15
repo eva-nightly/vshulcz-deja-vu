@@ -23,6 +23,7 @@ import (
 // not go looking for it, so it gets one more sentence saying how (#4760).
 func mcpInstructions(dir, client string) string {
 	var b strings.Builder
+	// @uxid cmd/deja/mcp_instructions.go::mcpInstructions
 	b.WriteString("deja indexes this user's past sessions across every AI coding tool they use: what they already settled and never wrote into the repo, such as naming rules, banned or already-tried tools, required checks before merge, preferred values and who owns what. ")
 	b.WriteString("Call the deja tool with mode recall before debugging an error or re-implementing anything that might already exist, ")
 	// Every example used to be a question, so a user stating that something of
@@ -113,6 +114,7 @@ func activeProjectInstructionTrailer(dir, client string) string {
 	const maxTrailerBytes = 180
 	var tail string
 	if !latest.IsZero() {
+		// @uxid cmd/deja/mcp_instructions.go::activeProjectInstructionTrailer
 		tail = fmt.Sprintf(" (%d sessions, updated %s); recall before planning or debugging.", count, latest.UTC().Format("2006-01-02"))
 	} else {
 		tail = fmt.Sprintf(" (%d sessions); recall before planning or debugging.", count)

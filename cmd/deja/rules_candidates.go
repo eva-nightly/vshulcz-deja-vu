@@ -33,6 +33,7 @@ import (
 // rulesSkillSection is appended to both skills. The grouping instruction is
 // the one the measurement gave the model; the stop before writing is the point,
 // because a wrong rule would then sit in every agent's context in every session.
+// @uxid cmd/deja/rules_candidates.go::rulesSkillSection
 const rulesSkillSection = `## Rules the user keeps repeating
 
 When the user asks you to find or suggest their standing rules — the things they keep having to tell their agents:

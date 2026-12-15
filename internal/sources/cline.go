@@ -789,7 +789,9 @@ func unwrapClineTask(text string) string {
 // error row, not as something the person typed, and on one live Roo task it
 // was 36 of 37 user turns (#4421).
 const (
+	// @uxid internal/sources/cline.go::noToolsPromptHead
 	noToolsPromptHead = "[ERROR] You did not use a tool in your previous response!"
+	// @uxid internal/sources/cline.go::noToolsPromptTail
 	noToolsPromptTail = "(This is an automated message, so do not respond to it conversationally.)"
 )
 

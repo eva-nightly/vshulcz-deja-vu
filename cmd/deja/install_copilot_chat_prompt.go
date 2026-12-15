@@ -32,6 +32,7 @@ func copilotChatPromptPaths() []string {
 // real prompt file carries; `$ARGUMENTS` is what the chat box substitutes, the
 // same placeholder Claude Code's command file uses.
 func copilotChatPrompt(exe string) string {
+	// @uxid cmd/deja/install_copilot_chat_prompt.go::copilotChatPrompt
 	return fmt.Sprintf(`---
 agent: agent
 description: Search this machine's past AI coding sessions (deja-vu)
