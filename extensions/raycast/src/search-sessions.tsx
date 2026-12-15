@@ -14,6 +14,7 @@ import {
 } from "./lib/deja";
 import { locateDeja } from "./lib/locate";
 
+// @uxid extensions/raycast/src/search-sessions::SessionDetail
 function SessionDetail({ bin, hit }: { bin: string; hit: DejaSessionHit }) {
   const [md, setMd] = useState<string>("Loading session…");
   useEffect(() => {
@@ -34,11 +35,12 @@ function SessionDetail({ bin, hit }: { bin: string; hit: DejaSessionHit }) {
   return <Detail markdown={md} />;
 }
 
+// @uxid extensions/raycast/src/search-sessions::SessionActions
 export function SessionActions({ bin, hit }: { bin: string; hit: DejaSessionHit }) {
   return (
     <ActionPanel>
       <Action.Push title="Show Session" icon={Icon.Eye} target={<SessionDetail bin={bin} hit={hit} />} />
-      <Action
+      <Action /* @uxid extensions/raycast/src/search-sessions::SessionActions.action */
         title="Resume in Terminal"
         icon={Icon.Terminal}
         onAction={async () => {
@@ -51,7 +53,7 @@ export function SessionActions({ bin, hit }: { bin: string; hit: DejaSessionHit 
         }}
       />
       <Action.CopyToClipboard title="Copy Session ID" content={hit.id} />
-      <Action
+      <Action /* @uxid extensions/raycast/src/search-sessions::SessionActions.action-2 */
         title="Copy Resume Command"
         icon={Icon.Clipboard}
         onAction={async () => {
@@ -64,7 +66,7 @@ export function SessionActions({ bin, hit }: { bin: string; hit: DejaSessionHit 
           }
         }}
       />
-      <Action
+      <Action /* @uxid extensions/raycast/src/search-sessions::SessionActions.action-3 */
         title="Open Project Folder"
         icon={Icon.Folder}
         onAction={async () => {
@@ -81,6 +83,7 @@ export function SessionActions({ bin, hit }: { bin: string; hit: DejaSessionHit 
   );
 }
 
+// @uxid extensions/raycast/src/search-sessions::SearchSessionsCommand
 export default function SearchSessionsCommand() {
   const prefs = getPreferenceValues<{ dejaPath?: string }>();
   const bin = locateDeja(prefs.dejaPath);
@@ -132,7 +135,7 @@ export default function SearchSessionsCommand() {
           actions={
             <ActionPanel>
               <Action.CopyToClipboard title="Copy Homebrew Install Command" content="brew install deja-vu && deja install --auto" />
-              <Action title="Open Extension Preferences" onAction={openExtensionPreferences} />
+              <Action /* @uxid extensions/raycast/src/search-sessions::SearchSessionsCommand.action */ title="Open Extension Preferences" onAction={openExtensionPreferences} />
             </ActionPanel>
           }
         />
@@ -141,7 +144,7 @@ export default function SearchSessionsCommand() {
   }
 
   return (
-    <List isLoading={loading} onSearchTextChange={setQuery} searchBarPlaceholder="Search across Claude Code, Codex, Cursor, OpenCode…" throttle>
+    <List /* @uxid extensions/raycast/src/search-sessions::SearchSessionsCommand.list */ isLoading={loading} onSearchTextChange={setQuery} searchBarPlaceholder="Search across Claude Code, Codex, Cursor, OpenCode…" throttle>
       <List.Section title={query.trim() ? "Matching Sessions" : "Recent Sessions"}>
         {strictHits.map((hit) => (
           <List.Item

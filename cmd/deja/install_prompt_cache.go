@@ -2,6 +2,7 @@ package main
 
 // promptCacheImportsJS imports Node built-ins needed by promptCacheStoreJS in
 // generated ESM/TypeScript harness extensions.
+// @uxid cmd/deja/install_prompt_cache.go::promptCacheImportsJS
 const promptCacheImportsJS = `import { chmodSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { dirname, isAbsolute, join } from "node:path";
@@ -12,6 +13,7 @@ import { dirname, isAbsolute, join } from "node:path";
 // busting provider prompt caches (#6155). Written in plain ES without Go
 // template backticks or `const args` so every harness — including TypeScript
 // stripped via node --experimental-strip-types — runs it unchanged.
+// @uxid cmd/deja/install_prompt_cache.go::promptCacheStoreJS
 const promptCacheStoreJS = `
 function isTempDejaBin(dejaBin) {
   if (!dejaBin) return false;

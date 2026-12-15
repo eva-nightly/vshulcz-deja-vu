@@ -1009,6 +1009,7 @@ func sessionGoal(s model.Session) model.ContextFact {
 // as its own objective or goal.
 func unwrapHandoffPrompt(text string, wantGoal bool) string {
 	trimmed := strings.TrimSpace(text)
+	// @uxid internal/digest/compaction_rules.go::unwrapHandoffPrompt
 	if !strings.HasPrefix(trimmed, "You are picking up work handed off from ") && !strings.Contains(trimmed, handoffQuoteOpen) {
 		return text
 	}
@@ -1063,6 +1064,7 @@ func sameRequest(goal, objective string) bool {
 
 // The section prints the user's words without a provenance tag per line: the
 // tag is ~70 bytes and eight of them would cost more than the rules.
+// @uxid internal/digest/compaction_rules.go::rulesHeader
 const rulesHeader = "Standing instructions the user gave earlier in this session (quoted; a later turn may have changed them)"
 
 func addRulesSection(b *strings.Builder, omitted *bool, limit int, rules []model.ContextFact) {

@@ -27,6 +27,7 @@ import (
 // hook prints, which is how the digest gets in.
 const antigravityPluginName = "deja"
 
+// @uxid cmd/deja/install_antigravity.go::antigravityRulesHeader
 const antigravityRulesHeader = "# deja\n\n" +
 	"This rule is loaded in every session the plugin is enabled in, so it stays\n" +
 	"short. The detail lives in the tool descriptions and the `deja-history` skill.\n\n" +
@@ -39,6 +40,7 @@ const antigravityRulesHeader = "# deja\n\n" +
 	"done. It searches this machine's own history across every AI coding tool used on\n" +
 	"it, further back than deja itself was installed.\n\n"
 
+// @uxid cmd/deja/install_antigravity.go::antigravityRulesFooter
 const antigravityRulesFooter = "\n\n" +
 	"If recalled history genuinely helped, say so in one line: what was recalled and\n" +
 	"how you used it. Say nothing about recalls that did not help.\n\n" +

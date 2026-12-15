@@ -1475,6 +1475,7 @@ const wideRecallLead = "The sessions below are recent work on this machine, not 
 // sessionStartRuleMarker is how one that carries a user rule opens.
 const (
 	sessionStartMarker     = recallFrameHeader + "The sessions below are "
+	// @uxid cmd/deja/hook_context.go::sessionStartRuleMarker
 	sessionStartRuleMarker = recallRuleFrameHeader + "The sessions below are "
 )
 

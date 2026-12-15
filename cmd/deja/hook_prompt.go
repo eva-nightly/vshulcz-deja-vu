@@ -1030,6 +1030,7 @@ func promptDigestBodyWithLeadAndOverflowShown(dir, cwd, sessionID string, includ
 		if !strings.HasSuffix(digestText, "\n") {
 			digestText += "\n"
 		}
+		// @uxid cmd/deja/hook_prompt.go::promptDigestBodyWithLeadAndOverflowShown
 		actionLine += fmt.Sprintf("+%d more matching sessions — run deja recall to check all\n", overflow)
 	}
 	tail := openerLine(cite, byIdentifying(terms, idfOf))

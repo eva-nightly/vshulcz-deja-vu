@@ -35,6 +35,7 @@ func continueSkillPath() string {
 	return filepath.Join(sources.ContinueRoot(), "skills", "deja-history", "SKILL.md")
 }
 
+// @uxid cmd/deja/install_continue.go::continuePromptBody
 const continuePromptBody = "Search this machine's past AI coding sessions with the deja tool " +
 	"(mode: recall) and answer from what it returns. The query is everything after the command; " +
 	"an exact error, a function name or a path is the strongest one."
